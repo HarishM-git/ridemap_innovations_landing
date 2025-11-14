@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme variables + dark mode overrides
+	 We use a `.dark` class on <html> to switch themes. This provides
+	 base color variables and a few pragmatic overrides so components
+	 built with Tailwind utility classes get a reasonable dark appearance.
+*/
+:root {
+	--bg: #ffffff;
+	--surface: #ffffff;
+	--text: #0f1724;
+	--muted: #6b7280;
+}
+
+.dark {
+	--bg: #0b1220;
+	--surface: #0f1724;
+	--text: #e6eef8;
+	--muted: #9ca3af;
+}
+
+html, body {
+	background-color: var(--bg);
+	color: var(--text);
+}
+
+/* Practical overrides for common Tailwind utility classes */
+.dark .bg-white { background-color: var(--surface) !important; }
+.dark .text-gray-900 { color: var(--text) !important; }
+.dark .text-gray-600 { color: var(--muted) !important; }
+.dark .bg-gray-50 { background-color: transparent !important; }
+.dark .border { border-color: rgba(255,255,255,0.06) !important; }
+
+/* Ensure backdrop and translucent headers look good */
+.dark .backdrop-blur-sm { backdrop-filter: blur(6px); }
+
